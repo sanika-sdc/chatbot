@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ticket Bot Chat</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f0f2f5;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.chat-container{
+width:360px;
+background:white;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+overflow:hidden;
+}
+
+/* Header */
+
+.chat-header{
+display:flex;
+align-items:center;
+padding:15px;
+border-bottom:1px solid #ddd;
+}
+
+.bot-icon{
+width:40px;
+height:40px;
+background:#b39ddb;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+margin-right:10px;
+font-size:20px;
+}
+
+.chat-title{
+font-weight:bold;
+}
+
+.online{
+font-size:12px;
+color:green;
+}
+
+/* Chat area */
+
+.chat-box{
+padding:15px;
+height:320px;
+overflow-y:auto;
+background:#f7f7f7;
+}
+
+/* Messages */
+
+.message{
+margin:10px 0;
+display:flex;
+}
+
+.bot{
+justify-content:flex-start;
+}
+
+.user{
+justify-content:flex-end;
+}
+
+.bubble{
+padding:10px 15px;
+border-radius:20px;
+max-width:70%;
+}
+
+.bot .bubble{
+background:white;
+box-shadow:0 1px 5px rgba(0,0,0,0.1);
+}
+
+.user .bubble{
+background:#1e4ed8;
+color:white;
+}
+
+/* Input */
+
+.chat-input{
+display:flex;
+border-top:1px solid #ddd;
+}
+
+input{
+flex:1;
+padding:12px;
+border:none;
+outline:none;
+}
+
+button{
+background:#1e4ed8;
+color:white;
+border:none;
+padding:12px 15px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="chat-container">
+
+<div class="chat-header">
+<div class="bot-icon">📩</div>
+<div>
+<div class="chat-title">Chat Bot</div>
+<div class="online">Online</div>
+</div>
+</div>
+
+<div class="chat-box" id="chatBox">
+
+<div class="message bot">
+<div class="bubble">👋 Hii ?</div>
+</div>
+
+</div>
+
+<div class="chat-input">
+<input type="text" id="msg" placeholder="Type your message">
+<button onclick="sendMessage()">➤</button>
+</div>
+
+</div>
+
+<script>
+
+let step=0;
+
+function sendMessage(){
+
+let input=document.getElementById("msg");
+let message=input.value;
+
+if(message=="") return;
+
+let chat=document.getElementById("chatBox");
+
+/* User message */
+
+chat.innerHTML+=`
+<div class="message user">
+<div class="bubble">${message}</div>
+</div>
+`;
+
+input.value="";
+chat.scrollTop=chat.scrollHeight;
+
+/* Bot replies */
+
+setTimeout(function(){
+
+if(step==0){
+
+chat.innerHTML+=`
+<div class="message bot">
+<div class="bubble">how are you </div>
+</div>
+
+
+`;
+
+step=1;
+
+}
+
+else if(step==1){
+
+chat.innerHTML+=`
+<div class="message bot">
+<div class="bubble">Nice to meet you ! 😊</div>
+</div>
+`;
+
+step=2;
+
+}
+
+chat.scrollTop=chat.scrollHeight;
+
+},1000);
+
+}
+
+</script>
+
+</body>
+</html>
